@@ -1,0 +1,7 @@
+# Local, filled-in config with real router URL + token — never commit
+local/
+*.local.json
+.env
+
+# OS cruft
+.DS_Store

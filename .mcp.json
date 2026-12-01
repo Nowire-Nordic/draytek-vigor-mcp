@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vigor": {
+      "type": "http",
+      "url": "${user_config.router_url}",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_token}"
+      }
+    }
+  }
+}

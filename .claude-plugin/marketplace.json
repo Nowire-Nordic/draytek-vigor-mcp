@@ -1,0 +1,14 @@
+{
+  "name": "draytek-vigor-marketplace",
+  "description": "Plugin for operating DrayTek Vigor (DrayOS) routers from Claude Code.",
+  "owner": {
+    "name": "Lasse Larsson"
+  },
+  "plugins": [
+    {
+      "name": "draytek-vigor",
+      "source": "./",
+      "description": "Operate a DrayTek Vigor router (DrayOS) through its built-in MCP server."
+    }
+  ]
+}

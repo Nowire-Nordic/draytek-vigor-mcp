@@ -1,0 +1,33 @@
+{
+  "name": "draytek-vigor",
+  "displayName": "DrayTek Vigor Router",
+  "version": "0.1.0",
+  "description": "Operate a DrayTek Vigor router (DrayOS) through its built-in MCP server: read WAN/LAN/DHCP/wireless/routing/firewall state and change configuration via the draysh CLI.",
+  "author": {
+    "name": "Lasse Larsson"
+  },
+  "license": "MIT",
+  "keywords": [
+    "draytek",
+    "vigor",
+    "drayos",
+    "router",
+    "network",
+    "mcp"
+  ],
+  "userConfig": {
+    "router_url": {
+      "type": "string",
+      "title": "Router MCP URL",
+      "description": "Full URL of the DrayOS MCP endpoint, e.g. http://192.168.1.1:3456/mcp",
+      "required": true
+    },
+    "api_token": {
+      "type": "string",
+      "title": "Router MCP Bearer token",
+      "description": "Bearer token issued by the router for the MCP endpoint. Stored in your OS secure credential store, never in the repo.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
