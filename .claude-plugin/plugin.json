@@ -1,8 +1,8 @@
 {
   "name": "draytek-vigor",
   "displayName": "DrayTek Vigor Router",
-  "version": "0.1.0",
-  "description": "Operate a DrayTek Vigor router (DrayOS) through its built-in MCP server: read WAN/LAN/DHCP/wireless/routing/firewall state and change configuration via the draysh CLI.",
+  "version": "0.2.0",
+  "description": "Operate a DrayTek Vigor router (DrayOS) through its built-in MCP server: read WAN/LAN/DHCP/wireless/routing/firewall state and change configuration via the draysh CLI. Includes a live monitoring dashboard (vigor-monitor) with throughput graphs, a port overview and anomaly warnings, fed by a 5-minute scheduled poll.",
   "author": {
     "name": "Lasse Larsson"
   },
@@ -13,7 +13,9 @@
     "drayos",
     "router",
     "network",
-    "mcp"
+    "mcp",
+    "monitoring",
+    "dashboard"
   ],
   "userConfig": {
     "router_url": {

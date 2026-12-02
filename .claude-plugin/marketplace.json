@@ -8,7 +8,7 @@
     {
       "name": "draytek-vigor",
       "source": "./",
-      "description": "Operate a DrayTek Vigor router (DrayOS) through its built-in MCP server."
+      "description": "Operate a DrayTek Vigor router (DrayOS) through its built-in MCP server, plus a live monitoring dashboard with a 5-minute scheduled poll."
     }
   ]
 }
