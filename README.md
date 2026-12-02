@@ -5,6 +5,8 @@ Operate a **DrayTek Vigor** router (DrayOS) from Claude Code. The plugin bundles
 - **A skill** (`draytek-vigor`) that teaches Claude how to drive the DrayOS
   `draysh` CLI correctly — section paths, `show format`, `set-entry` syntax,
   quoting rules, and safety around configuration writes.
+- **A monitoring skill** (`vigor-monitor`) that sets up a live dashboard for your
+  router — see [Monitoring dashboard](#monitoring-dashboard) below.
 - **An MCP server registration** pointing at the router's built-in MCP endpoint.
 
 > The MCP server runs **on the router itself** (DrayOS exposes a remote HTTP MCP
@@ -15,6 +17,36 @@ Operate a **DrayTek Vigor** router (DrayOS) from Claude Code. The plugin bundles
 Read system info, WAN/LAN/DHCP/wireless/routing/firewall settings, list
 connected and wireless clients, read syslog, ping from the router, back up the
 config, and make configuration changes — all in plain language.
+
+## Monitoring dashboard
+
+The `vigor-monitor` skill provisions a **live dashboard** for your own router and
+a recurring poll that feeds it. Ask Claude to *"set up Vigor monitoring"* (or run
+the `vigor-monitor` skill). It will:
+
+1. Read your router's identity (`get_system_info`, `get_network_interfaces`).
+2. Publish the bundled `dashboard.html` as **your own** private Claude Artifact
+   (it uses the `db` + `user` runtime capabilities and renders live from the
+   artifact's database).
+3. Create a **scheduled task** that polls the router **every 5 minutes** and
+   writes each reading into that artifact's database.
+
+The dashboard shows throughput & session line charts, a schematic Vigor
+front-panel **port overview**, connected devices, and an **anomaly-warnings**
+panel (new devices, spikes in sessions/upload/ICMP/CPU, and syslog keyword hits),
+plus an "update now" button.
+
+Notes and limits:
+
+- Each user gets **their own** dashboard + task pointed at **their own** router —
+  nothing is shared between installs, and no router credentials leave your machine.
+- The poll runs **only while the Claude app is open** (scheduled tasks don't run
+  in the cloud); missed runs catch up on next launch.
+- For syslog-based warnings, enable the router's **Web Syslog** buffer.
+- DrayOS reports link status only for **SFP+** ports; **RJ45 port link isn't
+  exposed**, so those ports show as "unknown" and can be set manually on the page.
+- The dashboard UI text is **Swedish** — translate the page if you prefer another
+  language.
 
 ## Requirements
 
@@ -99,8 +131,12 @@ draytek-vigor-mcp/
 │   └── marketplace.json   # makes it installable via /plugin marketplace add
 ├── .mcp.json              # registers the "vigor" HTTP MCP server (uses user_config)
 ├── skills/
-│   └── draytek-vigor/
-│       └── SKILL.md        # how to drive DrayOS / draysh
+│   ├── draytek-vigor/
+│   │   └── SKILL.md         # how to drive DrayOS / draysh
+│   └── vigor-monitor/
+│       ├── SKILL.md         # sets up the dashboard + 5-min scheduled poll
+│       ├── dashboard.html   # the live dashboard (db + user capabilities)
+│       └── monitor-task.md  # the scheduled poll's prompt template
 ├── local/                  # gitignored — your real URL + token
 │   └── vigor.local.json
 ├── .gitignore
